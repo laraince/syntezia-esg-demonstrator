@@ -1,14 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  ======================================================================
+  MAP OF THIS FILE  (use Ctrl+F and search for "##" to jump between sections)
+
+  CSS  (inside <style>, looks)
+    ## COLORS & BASE STYLES        change the palette here (first lines)
+    ## PAGE LAYOUT, TOP BAR & SIDEBAR MENU
+    ## HERO BANNER & SPINNING EARTH
+    ## CARDS, CHARTS & TABLES
+    ## ALERTS PANEL, LOGIN POPUP & TOAST MESSAGE
+
+  HTML  (inside <body>, what is on the page)
+    ## TOP BAR  >  ## SIDEBAR MENU  >  ## MAIN AREA
+    ## MAIN PAGE (HOME)  >  ## HOME: VOLUNTARY STANDARD METRICS  >  ## HOME: ESG SCORES TABLE
+    ## PAGE: VS INDICATORS / ESG SCORE / NOTIFICATIONS / REPORTS
+    ## FINANCIAL STAKEHOLDER VIEW
+    ## LIVE ALERTS  >  ## LOGIN POPUP  >  ## TOAST MESSAGE
+
+  JAVASCRIPT  (inside <script>, what moves)
+    ## 0 to 8: helpers, charts, view switch, live numbers, sensor feed,
+       dark mode & login, VS indicator list
+  ======================================================================
+-->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Syntezia – Demonstrator</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       1. Theme Tokens & Base Reset
-       ========================================================================== */
+    /* ##########################################################################
+       ## COLORS & BASE STYLES  (change the colour palette here)
+       ########################################################################## */
     :root {
       --navy: #12386b;
       --bg: #eaf2f8;
@@ -74,9 +97,9 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
-    /* ==========================================================================
-       2. App Shell, Header & Sidebar Navigation
-       ========================================================================== */
+    /* ##########################################################################
+       ## PAGE LAYOUT, TOP BAR & SIDEBAR MENU
+       ########################################################################## */
     .app {
       display: grid;
       grid-template-columns: 200px 1fr 260px;
@@ -255,9 +278,9 @@
       }
     }
 
-    /* ==========================================================================
-       3. Hero Banner & Animated Earth Globe
-       ========================================================================== */
+    /* ##########################################################################
+       ## HERO BANNER & SPINNING EARTH
+       ########################################################################## */
     main {
       display: grid;
       gap: 14px;
@@ -368,9 +391,9 @@
       }
     }
 
-    /* ==========================================================================
-       4. Dashboard Grid, Cards, Charts & Tables
-       ========================================================================== */
+    /* ##########################################################################
+       ## CARDS, CHARTS & TABLES  (every widget on the dashboard)
+       ########################################################################## */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -718,9 +741,9 @@
       display: none !important;
     }
 
-    /* ==========================================================================
-       5. Live Alerts Panel, Login Modal & Toast Notification
-       ========================================================================== */
+    /* ##########################################################################
+       ## ALERTS PANEL, LOGIN POPUP & TOAST MESSAGE
+       ########################################################################## */
     .alerts {
       background: var(--card);
       padding: 14px;
@@ -810,7 +833,9 @@
 </head>
 <body>
   <div class="app" id="root">
-    <!-- Top Bar -->
+    <!-- ##################################################################
+         ## TOP BAR  (logo, search, view switch, dark mode, log in)
+         ################################################################## -->
     <header class="top">
       <span class="logo">Syntezia</span>
       <input placeholder="Search companies, data or locations…" aria-label="Search">
@@ -822,7 +847,9 @@
       <button class="user" id="login">Log in</button>
     </header>
 
-    <!-- Sidebar Navigation -->
+    <!-- ##################################################################
+         ## SIDEBAR MENU  (Home, ESG Score, Notifications, Reports, VS Indicators)
+         ################################################################## -->
     <nav class="side">
       <a class="on" data-pg="sme">Home</a>
       <a data-pg="pg-esg">ESG Score</a>
@@ -832,9 +859,13 @@
       <small>Syntezia®</small>
     </nav>
 
-    <!-- Main Dashboard Area -->
+    <!-- ##################################################################
+         ## MAIN AREA  (everything in the middle of the page)
+         ################################################################## -->
     <main>
-      <!-- Hero Banner -->
+      <!-- ##################################################################
+           ## HERO BANNER  (title text + spinning Earth)
+           ################################################################## -->
       <div class="hero">
         <div class="tx">
           <div class="kick">Real-time ESG · Real financial impact</div>
@@ -880,7 +911,9 @@
         <span class="tag">SYSTEM ONLINE</span>
       </div>
 
-      <!-- SME Operations View -->
+      <!-- ##################################################################
+           ## MAIN PAGE (HOME)  - what the company sees: ESG score, GHG, energy, water, waste, air quality, audit
+           ################################################################## -->
       <section id="sme" class="grid" style="display:grid">
         <div class="card">
           <h3>ESG Integrity Score</h3>
@@ -1035,6 +1068,96 @@
           </div>
         </div>
 
+        <!-- ##################################################################
+         ## HOME: VOLUNTARY STANDARD METRICS  (one card per disclosure: B = Basic, C = Comprehensive)
+         ################################################################## -->
+        <h4 style="grid-column:1/-1;margin:10px 0 0;color:var(--navy)">Voluntary Standard metrics · Basic (B) and Comprehensive (C) modules</h4>
+
+        <!-- B4 Pollution -->
+        <div class="card">
+          <h3>Pollution of air, water, soil<em class="pl">B4</em></h3>
+          <div class="big"><span id="nox">3.2</span> <small class="sub">kg NOx / month</small></div>
+          <div class="ok">● Within permit limits</div>
+          <div class="sub">Reported to authorities or under an EMS</div>
+        </div>
+
+        <!-- B5 Biodiversity -->
+        <div class="card">
+          <h3>Biodiversity<em class="pl">B5</em></h3>
+          <div class="big">1 of 3 sites</div>
+          <div class="sub">Near a biodiversity-sensitive area (Natura 2000)</div>
+          <div class="warn">◐ Monitored by satellite</div>
+        </div>
+
+        <!-- B8 Workforce -->
+        <div class="card">
+          <h3>Workforce<em class="pl">B8</em></h3>
+          <div class="big">48 <small class="sub">employees</small></div>
+          <div class="stack"><span style="width:81%;background:var(--navy)"></span><span style="width:19%;background:var(--am)"></span></div>
+          <div class="leg"><span><i style="background:var(--navy)"></i>Permanent 81%</span><span><i style="background:var(--am)"></i>Temporary 19%</span></div>
+          <div class="sub">Female 44% · Male 56%</div>
+        </div>
+
+        <!-- B9 Health and safety -->
+        <div class="card">
+          <h3>Health &amp; safety<em class="pl">B9</em></h3>
+          <div class="big">212 <small class="sub">days without accident</small></div>
+          <div class="sub">Recordable accidents: 1 (rate 1.2) · Fatalities: 0</div>
+        </div>
+
+        <!-- B10 Pay and training -->
+        <div class="card">
+          <h3>Pay &amp; training<em class="pl">B10</em></h3>
+          <div>Pay at or above minimum wage: <b class="ok">Yes</b></div>
+          <div>Collective bargaining: <b>62%</b></div>
+          <div>Training: <b id="trh">14.6</b> h per employee</div>
+          <div>Gender pay gap: <b>4.1%</b></div>
+        </div>
+
+        <!-- B11 Anti-corruption -->
+        <div class="card">
+          <h3>Anti-corruption<em class="pl">B11</em></h3>
+          <div class="big">0</div>
+          <div class="sub">Convictions · €0 fines this period</div>
+          <div class="ok">● Clean record</div>
+        </div>
+
+        <!-- C3 GHG targets -->
+        <div class="card">
+          <h3>GHG reduction targets<em class="pl">C3</em></h3>
+          <div class="sub">Scope 1+2 · base 2022 → target 2030</div>
+          <div class="big">−18% <small class="sub">of −42% target</small></div>
+          <div class="bar"><b style="width:43%"></b></div>
+          <div class="sub">Actions: heat pump, PV expansion, HVAC control</div>
+        </div>
+
+        <!-- C4 Climate risks -->
+        <div class="card">
+          <h3>Climate risks<em class="pl">C4</em></h3>
+          <div class="pr" style="grid-template-columns:80px 1fr 56px"><span>Heatwave</span><div class="bar"><b style="width:60%;background:var(--am)"></b></div><b class="warn">Medium</b></div>
+          <div class="pr" style="grid-template-columns:80px 1fr 56px"><span>Flooding</span><div class="bar"><b style="width:25%;background:var(--gr)"></b></div><b class="ok">Low</b></div>
+          <div class="sub">Adaptation actions in progress</div>
+        </div>
+
+        <!-- C5 Turnover and C9 governance diversity -->
+        <div class="card">
+          <h3>Turnover &amp; governance diversity<em class="pl">C5 · C9</em></h3>
+          <div>Employee turnover: <b>9.4%</b></div>
+          <div>Female-to-male ratio, management: <b>0.7</b></div>
+          <div>Governance body: <b>2 women : 3 men</b></div>
+        </div>
+
+        <!-- C6, C7, C8 Human rights and exposure -->
+        <div class="card">
+          <h3>Human rights &amp; exposure<em class="pl">C6 · C7 · C8</em></h3>
+          <div>Human rights policy: <b class="ok">Yes</b> · Complaints mechanism: <b class="ok">Yes</b></div>
+          <div>Confirmed incidents: <b class="ok">0</b></div>
+          <div>Revenue from weapons, tobacco, fossil fuels, chemicals: <b>0%</b></div>
+        </div>
+
+        <!-- ##################################################################
+             ## HOME: ESG SCORES TABLE  (companies, sectors, ESG score and trend)
+             ################################################################## -->
         <div class="card" style="grid-column:1/-1">
           <h3>AI verified asset information by ESG score</h3>
           <div class="wrap">
@@ -1068,7 +1191,9 @@
         </div>
       </section>
 
-      <!-- Voluntary Standard Indicators Subpage -->
+      <!-- ##################################################################
+           ## PAGE: VS INDICATORS  (all 20 Voluntary Standard disclosures, B1-B11 and C1-C9)
+           ################################################################## -->
       <section class="pg" id="pg-vs">
         <div class="card">
           <h3>Voluntary Standard indicators<em class="pl">Reg. (EU) 2026/1560 · Annex I</em></h3>
@@ -1087,7 +1212,9 @@
         </div>
       </section>
 
-      <!-- ESG Score Subpage -->
+      <!-- ##################################################################
+           ## PAGE: ESG SCORE  (Environmental / Social / Governance scores and trend)
+           ################################################################## -->
       <section class="pg" id="pg-esg">
         <div class="card">
           <h3>ESG score breakdown</h3>
@@ -1104,7 +1231,9 @@
         </div>
       </section>
 
-      <!-- Notifications Subpage -->
+      <!-- ##################################################################
+           ## PAGE: NOTIFICATIONS
+           ################################################################## -->
       <section class="pg" id="pg-not">
         <div class="card">
           <h3>All notifications</h3>
@@ -1115,7 +1244,9 @@
         </div>
       </section>
 
-      <!-- Reports Subpage -->
+      <!-- ##################################################################
+           ## PAGE: REPORTS  (report builder)
+           ################################################################## -->
       <section class="pg" id="pg-rep">
         <div class="card">
           <h3>Report builder</h3>
@@ -1129,7 +1260,9 @@
         </div>
       </section>
 
-      <!-- Financial Stakeholder View -->
+      <!-- ##################################################################
+           ## FINANCIAL STAKEHOLDER VIEW  (Audit Ledger, Resilience Index, Disclosure Hub)
+           ################################################################## -->
       <section id="fin">
         <div class="tabs" id="tabs">
           <button class="on" data-p="p1">Sovereign Audit Ledger</button>
@@ -1224,7 +1357,9 @@
       </section>
     </main>
 
-    <!-- Live Alerts Sidebar -->
+    <!-- ##################################################################
+         ## LIVE ALERTS  (right-hand panel)
+         ################################################################## -->
     <aside class="alerts">
       <h3>LIVE ALERTS</h3>
       <div id="al">
@@ -1244,7 +1379,9 @@
     </aside>
   </div>
 
-  <!-- Login Modal -->
+  <!-- ##################################################################
+       ## LOGIN POPUP
+       ################################################################## -->
   <div id="lg">
     <div class="box">
       <h2 style="margin:0 0 4px">Log in</h2>
@@ -1256,17 +1393,23 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- ##################################################################
+       ## TOAST MESSAGE  (small popup at the bottom)
+       ################################################################## -->
   <div id="toast"></div>
 
   <script>
-    // Helper & Constants
+    // ------------------------------------------------------------------
+    // ## 0. HELPERS & CONSTANTS
+    // ------------------------------------------------------------------
     const DONUT_RADIUS = 40;
     const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
     const getById = (id) => document.getElementById(id);
     const randomBetween = (min, max) => min + Math.random() * (max - min);
 
-    // 1. Donut Chart Renderer
+    // ------------------------------------------------------------------
+    // ## 1. DONUT CHARTS
+    // ------------------------------------------------------------------
     function renderDonut(containerId, segments, centerLabel) {
       let dashOffset = 0;
       let svgMarkup = `<svg viewBox="0 0 100 100" class="dn"><circle cx="50" cy="50" r="${DONUT_RADIUS}" fill="none" stroke="var(--track)" stroke-width="12"/>`;
@@ -1287,7 +1430,9 @@
     renderDonut('d4', [[87, 'var(--gr)']], '87');
     renderDonut('d5', [[74, 'var(--gr)'], [14, 'var(--am)']], '74%');
 
-    // 2. 30-Day Anomaly Timeline Bars
+    // ------------------------------------------------------------------
+    // ## 2. 30-DAY ANOMALY TIMELINE
+    // ------------------------------------------------------------------
     const ANOMALY_DAYS = [6, 13, 22];
     let timelineHtml = '';
     for (let dayIndex = 0; dayIndex < 30; dayIndex++) {
@@ -1297,7 +1442,9 @@
     }
     getById('tl').innerHTML = timelineHtml;
 
-    // 3. Toast Notifications
+    // ------------------------------------------------------------------
+    // ## 3. TOAST MESSAGES (small popups)
+    // ------------------------------------------------------------------
     function showToast(message) {
       const toastEl = getById('toast');
       toastEl.textContent = message;
@@ -1318,7 +1465,9 @@
       }, 1800);
     };
 
-    // 4. SME vs. Financial Stakeholder View Switch & Navigation
+    // ------------------------------------------------------------------
+    // ## 4. SWITCH BETWEEN SME VIEW / FINANCIAL STAKEHOLDER VIEW & MENU NAVIGATION
+    // ------------------------------------------------------------------
     let isFinancialView = false;
 
     function navigateToPage(pageId) {
@@ -1360,7 +1509,9 @@
       };
     });
 
-    // 5. Simulated Live Telemetry & Threshold Alerts
+    // ------------------------------------------------------------------
+    // ## 5. LIVE NUMBERS (simulated telemetry) & THRESHOLD ALERTS
+    // ------------------------------------------------------------------
     let ghgEmissions = 412.38;
     let energyKwh = 1842;
 
@@ -1397,7 +1548,9 @@
       }
     }, 1500);
 
-    // 6. Granular Sensor Feed Table
+    // ------------------------------------------------------------------
+    // ## 6. SENSOR FEED TABLE
+    // ------------------------------------------------------------------
     const SENSORS = [
       ['HVAC supply temp', '°C', 24, 21.5],
       ['Chiller power', 'kW', 60, 41],
@@ -1419,7 +1572,17 @@
     renderSensorFeed();
     setInterval(renderSensorFeed, 2000);
 
-    // 7. Light / Dark Theme & Login Modal
+    // ------------------------------------------------------------------
+    // ## 6b. SMALL LIVE CHANGES ON THE B4 AND B10 CARDS
+    // ------------------------------------------------------------------
+    setInterval(() => {
+      document.getElementById('nox').textContent = (3.2 + Math.random() * 0.4).toFixed(1);
+      document.getElementById('trh').textContent = (14.6 + Math.random() * 0.1).toFixed(1);
+    }, 2500);
+
+    // ------------------------------------------------------------------
+    // ## 7. LIGHT / DARK MODE & LOGIN POPUP
+    // ------------------------------------------------------------------
     let currentTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
     function applyTheme(theme) {
@@ -1438,7 +1601,9 @@
       showToast('Demo only: sign-in is not connected yet');
     };
 
-    // 8. Voluntary Standard (VS) Indicators Directory (Reg. (EU) 2026/1560)
+    // ------------------------------------------------------------------
+    // ## 8. VOLUNTARY STANDARD (VS) INDICATOR LIST  (Reg. (EU) 2026/1560)
+    // ------------------------------------------------------------------
     const VOLUNTARY_LABEL = 'Voluntary';
     const ALL_SIZES_LABEL = 'All sizes';
     const OVER_10_EMP_LABEL = '>10 employees';
